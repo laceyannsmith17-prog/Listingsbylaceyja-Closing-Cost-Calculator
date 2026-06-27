@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listings by Lacey JA - Closing Cost Calculator</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #0b1f3a;
+color: white;
+margin: 0;
+padding: 0;
+}
+
+.container {
+max-width: 900px;
+margin: auto;
+padding: 20px;
+}
+
+h1, h2 {
+color: gold;
+}
+
+.card {
+background: white;
+color: black;
+padding: 20px;
+border-radius: 10px;
+margin-bottom: 20px;
+}
+
+input, select {
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+}
+
+button {
+background: gold;
+color: black;
+padding: 12px;
+border: none;
+cursor: pointer;
+width: 100%;
+font-weight: bold;
+}
+
+button:hover {
+background: #d4af37;
+}
+
+.hidden {
+display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Listings by Lacey JA</h1>
+<h2>Closing Cost Calculator (Jamaica)</h2>
+
+<!-- LEAD FORM -->
+<div class="card" id="leadForm">
+<h3>Enter Your Details to Get Your Estimate</h3>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="phone" placeholder="Phone / WhatsApp">
+<input type="email" id="email" placeholder="Email">
+
+<select id="type">
+<option value="buying">Buying</option>
+<option value="selling">Selling</option>
+</select>
+
+<button onclick="showCalculator()">Get My Estimate</button>
+</div>
+
+<!-- CALCULATOR -->
+<div class="card hidden" id="calculator">
+
+<h3>Property Details</h3>
+
+<input type="number" id="price" placeholder="Purchase Price (J$)">
+
+<select id="financing">
+<option value="0.10">10% Deposit</option>
+<option value="0.05">5% Deposit</option>
+<option value="0">Cash Purchase</option>
+</select>
+
+<h3>Extra Costs (Enter if known)</h3>
+
+<input type="number" id="valuation" placeholder="Valuation Fee">
+<input type="number" id="survey" placeholder="Survey Fee (Enter your own quote)">
+<input type="number" id="title" placeholder="Title Search Fee">
+<input type="number" id="misc" placeholder="Miscellaneous Costs">
+
+<button onclick="calculate()">Calculate My Costs</button>
+
+</div>
+
+<!-- RESULTS -->
+<div class="card hidden" id="results">
+
+<h2>Your Estimate</h2>
+
+<p id="output"></p>
+
+<h3>Contact Lacey</h3>
+<p>
+📞 876-338-1043<br>
+📧 laceyannsmith17@gmail.com<br>
+📲 @listingsbylaceyja
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showCalculator() {
+document.getElementById("leadForm").classList.add("hidden");
+document.getElementById("calculator").classList.remove("hidden");
+}
+
+function calculate() {
+
+let price = parseFloat(document.getElementById("price").value);
+let depositRate = parseFloat(document.getElementById("financing").value);
+
+let deposit = price * depositRate;
+let finance = price - deposit;
+
+let attorney = price * 0.02;
+let notary = price * 0.0025;
+
+// Registration fee split
+let registrationBuyer = (price * 0.005) / 2;
+
+// Stamp duty split fixed
+let stampDuty = 5000 / 2;
+
+// Mortgage fee (estimate)
+let mortgageFee = finance * 0.005;
+
+// User inputs
+let valuation = parseFloat(document.getElementById("valuation").value) || 0;
+let survey = parseFloat(document.getElementById("survey").value) || 0;
+let title = parseFloat(document.getElementById("title").value) || 0;
+let misc = parseFloat(document.getElementById("misc").value) || 0;
+
+let closingCosts = attorney + notary + registrationBuyer + stampDuty + mortgageFee + valuation + survey + title + misc;
+
+let totalCash = deposit + closingCosts;
+
+document.getElementById("calculator").classList.add("hidden");
+document.getElementById("results").classList.remove("hidden");
+
+document.getElementById("output").innerHTML = `
+<b>Deposit:</b> J$${deposit.toLocaleString()}<br><br>
+
+<b>Amount to Finance:</b> J$${finance.toLocaleString()}<br><br>
+
+<b>Closing Costs:</b> J$${closingCosts.toLocaleString()}<br><br>
+
+<b>Total Cash Needed:</b> <span style="color:green;font-size:20px;"><b>J$${totalCash.toLocaleString()}</b></span>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
